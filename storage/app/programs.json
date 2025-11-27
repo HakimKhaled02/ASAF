@@ -1,0 +1,22 @@
+{
+    "ggggg": {
+        "title": "Test",
+        "slug": "ggggg",
+        "description": "ggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
+        "category": "Accounting",
+        "type": "ACCA",
+        "level": "Master",
+        "duration": "3 years",
+        "price": "200000",
+        "instructor": "hakim",
+        "instructor_company": "gg",
+        "certification": "fggg",
+        "start_date": "2025-11-28",
+        "end_date": "2028-05-15",
+        "content": "ggggggggggggggggggggggggggg",
+        "id": 16,
+        "rating": 4.5,
+        "instructor_photo": "assets\/prof4.jpeg",
+        "learning_outcomes": []
+    }
+}
