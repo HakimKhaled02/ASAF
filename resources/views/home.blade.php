@@ -271,7 +271,7 @@
                     </svg>
                 </button>
                 <div class="programs-carousel" id="programsCarousel">
-                    @foreach($programs as $program)
+                    @foreach($programs as $index => $program)
                     @php
                         // Map program type to data-level attribute
                         $levelMap = [
@@ -283,12 +283,34 @@
                         $dataLevel = strtolower($levelMap[$program->type] ?? $program->type);
                         $dataType = strtolower($program->category);
                         
-                        // Map category to image
-                        $imageMap = [
-                            'Accounting' => 'download (2).jpeg',
-                            'Finance' => 'download1.jpeg',
-                        ];
-                        $programImage = $imageMap[$program->category] ?? 'download.jpeg';
+                        // Specific images for certain programs
+                        if ($program->title === 'MBA Finance - Putra Business School' || $program->title === 'Master of Accountancy - UPTM') {
+                            $programImage = 'digitalbanking.jpg';
+                        } else {
+                            // Available images for program cards
+                            $availableImages = [
+                                'account1.jpg',
+                                'account2.jpg',
+                                'account3.jpg',
+                                'accounting.jpg',
+                                'accounting-income.webp',
+                                'fintechimage.webp',
+                                'images.jpg',
+                                'news1.jpg',
+                                'prodev.jpg',
+                                'download.jpeg',
+                                'download1.jpeg',
+                                'download (2).jpeg',
+                                'uni.jpg',
+                                'uni3.jpg',
+                            ];
+                            
+                            // Assign different image to each program based on program ID for consistency
+                            // This ensures the same program gets the same image everywhere
+                            $programId = $program->id ?? $index;
+                            $imageIndex = $programId % count($availableImages);
+                            $programImage = $availableImages[$imageIndex];
+                        }
                     @endphp
                     <a href="{{ route('programs.show', $program->slug) }}" class="program-card" data-level="{{ $dataLevel }}" data-type="{{ $dataType }}" style="text-decoration: none; color: inherit; display: block;">
                         <div class="program-image-wrapper">

@@ -67,23 +67,34 @@
                          aria-label="View {{ e($carouselProgram['title']) }} program">
                         <div class="card-image">
                             @php
-                                $imageMap = [
-                                    'accounting' => 'accounting.jpg',
-                                    'finance' => 'fintechimage.webp',
-                                    'banking' => 'digitalbanking.jpg',
-                                    'forensic' => 'account1.jpg',
-                                    'islamic' => 'account2.jpg',
-                                    'mba' => 'account3.jpg',
-                                    'master' => 'prof4.jpeg',
-                                    'executive' => 'prof5.jpg',
-                                    'bachelor' => 'prof6.jpg'
-                                ];
-                                $selectedImage = 'accounting.jpg';
-                                foreach($imageMap as $keyword => $image) {
-                                    if(str_contains(strtolower($carouselProgram['title']), $keyword)) {
-                                        $selectedImage = $image;
-                                        break;
-                                    }
+                                // Use the same image assignment logic as homepage program cards
+                                // Specific images for certain programs
+                                if (isset($carouselProgram['title']) && ($carouselProgram['title'] === 'MBA Finance - Putra Business School' || $carouselProgram['title'] === 'Master of Accountancy - UPTM')) {
+                                    $selectedImage = 'digitalbanking.jpg';
+                                } else {
+                                    // Available images for program cards (same as homepage)
+                                    $availableImages = [
+                                        'account1.jpg',
+                                        'account2.jpg',
+                                        'account3.jpg',
+                                        'accounting.jpg',
+                                        'accounting-income.webp',
+                                        'fintechimage.webp',
+                                        'images.jpg',
+                                        'news1.jpg',
+                                        'prodev.jpg',
+                                        'download.jpeg',
+                                        'download1.jpeg',
+                                        'download (2).jpeg',
+                                        'uni.jpg',
+                                        'uni3.jpg',
+                                    ];
+                                    
+                                    // Assign different image to each program based on program ID for consistency
+                                    // This ensures the same program gets the same image everywhere
+                                    $programId = $carouselProgram['id'] ?? $index;
+                                    $imageIndex = $programId % count($availableImages);
+                                    $selectedImage = $availableImages[$imageIndex];
                                 }
                             @endphp
                             <img src="{{ asset('assets/' . $selectedImage) }}" alt="{{ $carouselProgram['title'] }}">
@@ -398,21 +409,39 @@
     <div class="container">
         <h2>Related Programs</h2>
         <div class="related-programs-grid">
-            @foreach($relatedPrograms as $relatedProgram)
+            @foreach($relatedPrograms as $index => $relatedProgram)
             <div class="related-program-card">
                 <div class="related-program-image">
                     @php
-                        $imageMap = [
-                            'accounting' => 'accounting.jpg',
-                            'finance' => 'fintechimage.webp',
-                            'banking' => 'digitalbanking.jpg',
-                        ];
-                        $selectedImage = 'accounting.jpg';
-                        foreach($imageMap as $keyword => $image) {
-                            if(str_contains(strtolower($relatedProgram['title']), $keyword)) {
-                                $selectedImage = $image;
-                                break;
-                            }
+                        // Use the same image assignment logic as homepage program cards
+                        // Specific images for certain programs
+                        if (isset($relatedProgram['title']) && ($relatedProgram['title'] === 'MBA Finance - Putra Business School' || $relatedProgram['title'] === 'Master of Accountancy - UPTM')) {
+                            $selectedImage = 'digitalbanking.jpg';
+                        } else {
+                            // Available images for program cards (same as homepage)
+                            $availableImages = [
+                                'account1.jpg',
+                                'account2.jpg',
+                                'account3.jpg',
+                                'accounting.jpg',
+                                'accounting-income.webp',
+                                'digitalbanking.jpg',
+                                'fintechimage.webp',
+                                'images.jpg',
+                                'news1.jpg',
+                                'prodev.jpg',
+                                'download.jpeg',
+                                'download1.jpeg',
+                                'download (2).jpeg',
+                                'uni.jpg',
+                                'uni3.jpg',
+                            ];
+                            
+                            // Assign different image to each program based on index
+                            // Use program ID or slug to get consistent index
+                            $programId = $relatedProgram['id'] ?? $index;
+                            $imageIndex = $programId % count($availableImages);
+                            $selectedImage = $availableImages[$imageIndex];
                         }
                     @endphp
                     <img src="{{ asset('assets/' . $selectedImage) }}" alt="{{ $relatedProgram['title'] }}">

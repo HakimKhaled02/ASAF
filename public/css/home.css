@@ -1,10 +1,37 @@
 /* Homepage Styles - Ultra Optimized */
+
+/* Optima Font Face Declarations */
+@font-face {
+    font-family: 'Optima';
+    src: url('../assets/fonts/fonts/Optima.eot');
+    src: url('../assets/fonts/fonts/Optima.eot?#iefix') format('embedded-opentype'),
+         url('../assets/fonts/fonts/Optima.woff2') format('woff2'),
+         url('../assets/fonts/fonts/Optima.woff') format('woff'),
+         url('../assets/fonts/fonts/Optima.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Optima';
+    src: url('../assets/fonts/fonts/Optima-Bold.eot');
+    src: url('../assets/fonts/fonts/Optima-Bold.eot?#iefix') format('embedded-opentype'),
+         url('../assets/fonts/fonts/Optima-Bold.woff2') format('woff2'),
+         url('../assets/fonts/fonts/Optima-Bold.woff') format('woff'),
+         url('../assets/fonts/fonts/Optima-Bold.ttf') format('truetype');
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+}
+
 /* Reset for full-width layout */
 html, body {
     margin: 0;
     padding: 0;
     width: 100%;
     overflow-x: hidden;
+    font-family: 'Optima', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 }
 
 #app {
@@ -123,11 +150,11 @@ html, body {
 .top-bar {
     background: var(--top-bar-bg);
     color: white;
-    padding: 1rem 0;
+    padding: 0.5rem 0;
     font-size: 0.875rem;
     font-weight: 500;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-    min-height: 70px;
+    min-height: 50px;
     display: flex;
     align-items: center;
 }
@@ -264,6 +291,7 @@ html, body {
     font-size: 0.875rem;
     font-weight: 600;
     transition: var(--transition);
+    font-family: 'Optima', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 }
 
 .nav-contact-link:hover {
@@ -292,6 +320,7 @@ html, body {
     text-decoration: none;
     transition: var(--transition);
     white-space: nowrap;
+    font-family: 'Optima', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 }
 
 .btn-nav-login {
@@ -337,7 +366,7 @@ html, body {
     display: inline-block;
     width: 16px;
     height: 16px;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2L2 7l10 5 10-5-10-5z'/%3E%3Cpath d='M2 17l10 5 10-5M2 12l10 5 10-5'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/%3E%3Cpath d='M9 12l2 2 4-4'/%3E%3C/svg%3E");
     background-size: contain;
     background-repeat: no-repeat;
     background-position: center;
@@ -371,6 +400,7 @@ html, body {
     padding: 0.75rem 0.5rem;
     display: block;
     white-space: nowrap;
+    font-family: 'Optima', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 }
 
 .nav-link:hover,
@@ -423,6 +453,7 @@ html, body {
     margin: 0 0 1rem 0;
     padding-bottom: 0.5rem;
     border-bottom: 2px solid #eee;
+    font-family: 'Optima', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 }
 
 .dropdown-col ul {
@@ -442,6 +473,7 @@ html, body {
     transition: var(--transition);
     display: block;
     padding: 0.25rem 0;
+    font-family: 'Optima', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 }
 
 .dropdown-col ul li a:hover {
@@ -528,6 +560,7 @@ html, body {
     font-weight: 800;
     color: white;
     display: block;
+    font-family: 'Optima', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 }
 
 .institution-text {
@@ -535,6 +568,7 @@ html, body {
     font-weight: 400;
     color: rgba(255, 255, 255, 0.9);
     display: block;
+    font-family: 'Optima', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 }
 
 /* Hero Section */
@@ -1440,7 +1474,7 @@ a.program-card {
     -webkit-text-fill-color: transparent;
     color: transparent;
     line-height: 1;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-family: 'Optima', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     text-shadow: none;
     letter-spacing: -0.02em;
     filter: drop-shadow(0 2px 8px rgba(251, 191, 36, 0.4));
@@ -1686,12 +1720,14 @@ a.program-card {
     font-weight: 700;
     color: white;
     margin: 0 0 0.25rem 0;
+    font-family: 'Optima', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 }
 
 .footer-logo-text p {
     font-size: 0.875rem;
     color: rgba(255, 255, 255, 0.8);
     margin: 0;
+    font-family: 'Optima', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 }
 
 .footer-social {
@@ -1771,6 +1807,7 @@ a.program-card {
     line-height: 1.6;
     color: rgba(255, 255, 255, 0.9);
     margin-top: 0.5rem;
+    font-family: 'Optima', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 }
 
 .footer-title {
@@ -1780,6 +1817,7 @@ a.program-card {
     margin: 0 0 1rem 0;
     text-transform: uppercase;
     letter-spacing: 0.5px;
+    font-family: 'Optima', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 }
 
 .footer-links {
@@ -1797,6 +1835,7 @@ a.program-card {
     font-size: 0.9rem;
     transition: var(--transition);
     display: inline-block;
+    font-family: 'Optima', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 }
 
 .footer-links li a:hover {
@@ -1819,6 +1858,7 @@ a.program-card {
     gap: 0.75rem;
     color: rgba(255, 255, 255, 0.8);
     font-size: 0.9rem;
+    font-family: 'Optima', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 }
 
 .footer-contact li svg {
@@ -1836,6 +1876,7 @@ a.program-card {
     color: rgba(255, 255, 255, 0.7);
     font-size: 0.875rem;
     margin: 0;
+    font-family: 'Optima', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 }
 
 @media (max-width: 768px) {
@@ -2221,6 +2262,7 @@ a.program-card {
     font-weight: 700;
     color: white;
     margin-bottom: 2rem;
+    font-family: 'Optima', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 }
 
 .faq-title-accent {
@@ -2266,6 +2308,7 @@ a.program-card {
     align-items: center;
     gap: 1rem;
     transition: var(--transition);
+    font-family: 'Optima', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 }
 
 .faq-question:hover {
@@ -2303,6 +2346,7 @@ a.program-card {
     line-height: 1.7;
     font-size: 1rem;
     margin: 0;
+    font-family: 'Optima', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 }
 
 @media (max-width: 768px) {
