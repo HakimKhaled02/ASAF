@@ -359,10 +359,9 @@
                     <h3>Program Fees</h3>
                     <div class="instructor-info">
                         <div class="program-fee-icon">
-                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2.5">
-                                <circle cx="12" cy="12" r="10"/>
-                                <line x1="12" y1="6" x2="12" y2="18"/>
-                                <path d="M17 9.5C17 8.12 15.88 7 14.5 7h-5C8.12 7 7 8.12 7 9.5c0 1.38 1.12 2.5 2.5 2.5h5c1.38 0 2.5 1.12 2.5 2.5 0 1.38-1.12 2.5-2.5 2.5h-5C8.12 17 7 15.88 7 14.5"/>
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="12" y1="2" x2="12" y2="22"/>
+                                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
                             </svg>
                         </div>
                         <div class="instructor-details">

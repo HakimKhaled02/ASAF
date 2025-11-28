@@ -1313,17 +1313,7 @@ html, body {
         margin: 0 auto 1.5rem auto;
     }
 
-    .hero-actions {
-        justify-content: center;
-    }
-
-    .btn {
-        width: 100%;
-        max-width: 250px;
-        justify-content: center;
-        padding: 0.75rem 1.5rem;
-        font-size: 0.95rem;
-    }
+    /* Hero buttons use desktop styles on tablet */
 
     .hero-visual {
         order: -1;
@@ -1521,30 +1511,7 @@ html, body {
         font-size: 0.95rem;
     }
 
-    .cta-buttons {
-        flex-direction: column;
-        gap: 0.75rem;
-    }
-
-    .btn {
-        width: 100%;
-        max-width: 280px;
-    }
-
-    .cta-content p {
-        font-size: 0.95rem;
-    }
-
-    .cta-buttons {
-        flex-direction: column;
-        align-items: center;
-        gap: 0.75rem;
-    }
-
-    .btn {
-        padding: 0.75rem 1.25rem;
-        font-size: 0.9rem;
-    }
+    /* CTA buttons use desktop styles on tablet */
 }
 
 @media (max-width: 480px) {

@@ -65,23 +65,34 @@
                          aria-label="View <?php echo e(e($carouselProgram['title'])); ?> program">
                         <div class="card-image">
                             <?php
-                                $imageMap = [
-                                    'accounting' => 'accounting.jpg',
-                                    'finance' => 'fintechimage.webp',
-                                    'banking' => 'digitalbanking.jpg',
-                                    'forensic' => 'account1.jpg',
-                                    'islamic' => 'account2.jpg',
-                                    'mba' => 'account3.jpg',
-                                    'master' => 'prof4.jpeg',
-                                    'executive' => 'prof5.jpg',
-                                    'bachelor' => 'prof6.jpg'
-                                ];
-                                $selectedImage = 'accounting.jpg';
-                                foreach($imageMap as $keyword => $image) {
-                                    if(str_contains(strtolower($carouselProgram['title']), $keyword)) {
-                                        $selectedImage = $image;
-                                        break;
-                                    }
+                                // Use the same image assignment logic as homepage program cards
+                                // Specific images for certain programs
+                                if (isset($carouselProgram['title']) && ($carouselProgram['title'] === 'MBA Finance - Putra Business School' || $carouselProgram['title'] === 'Master of Accountancy - UPTM')) {
+                                    $selectedImage = 'digitalbanking.jpg';
+                                } else {
+                                    // Available images for program cards (same as homepage)
+                                    $availableImages = [
+                                        'account1.jpg',
+                                        'account2.jpg',
+                                        'account3.jpg',
+                                        'accounting.jpg',
+                                        'accounting-income.webp',
+                                        'fintechimage.webp',
+                                        'images.jpg',
+                                        'news1.jpg',
+                                        'prodev.jpg',
+                                        'download.jpeg',
+                                        'download1.jpeg',
+                                        'download (2).jpeg',
+                                        'uni.jpg',
+                                        'uni3.jpg',
+                                    ];
+                                    
+                                    // Assign different image to each program based on program ID for consistency
+                                    // This ensures the same program gets the same image everywhere
+                                    $programId = $carouselProgram['id'] ?? $index;
+                                    $imageIndex = $programId % count($availableImages);
+                                    $selectedImage = $availableImages[$imageIndex];
                                 }
                             ?>
                             <img src="<?php echo e(asset('assets/' . $selectedImage)); ?>" alt="<?php echo e($carouselProgram['title']); ?>">
@@ -349,10 +360,9 @@
                     <h3>Program Fees</h3>
                     <div class="instructor-info">
                         <div class="program-fee-icon">
-                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2.5">
-                                <circle cx="12" cy="12" r="10"/>
-                                <line x1="12" y1="6" x2="12" y2="18"/>
-                                <path d="M17 9.5C17 8.12 15.88 7 14.5 7h-5C8.12 7 7 8.12 7 9.5c0 1.38 1.12 2.5 2.5 2.5h5c1.38 0 2.5 1.12 2.5 2.5 0 1.38-1.12 2.5-2.5 2.5h-5C8.12 17 7 15.88 7 14.5"/>
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="12" y1="2" x2="12" y2="22"/>
+                                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
                             </svg>
                         </div>
                         <div class="instructor-details">
@@ -399,21 +409,39 @@
     <div class="container">
         <h2>Related Programs</h2>
         <div class="related-programs-grid">
-            <?php $__currentLoopData = $relatedPrograms; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $relatedProgram): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+            <?php $__currentLoopData = $relatedPrograms; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $index => $relatedProgram): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
             <div class="related-program-card">
                 <div class="related-program-image">
                     <?php
-                        $imageMap = [
-                            'accounting' => 'accounting.jpg',
-                            'finance' => 'fintechimage.webp',
-                            'banking' => 'digitalbanking.jpg',
-                        ];
-                        $selectedImage = 'accounting.jpg';
-                        foreach($imageMap as $keyword => $image) {
-                            if(str_contains(strtolower($relatedProgram['title']), $keyword)) {
-                                $selectedImage = $image;
-                                break;
-                            }
+                        // Use the same image assignment logic as homepage program cards
+                        // Specific images for certain programs
+                        if (isset($relatedProgram['title']) && ($relatedProgram['title'] === 'MBA Finance - Putra Business School' || $relatedProgram['title'] === 'Master of Accountancy - UPTM')) {
+                            $selectedImage = 'digitalbanking.jpg';
+                        } else {
+                            // Available images for program cards (same as homepage)
+                            $availableImages = [
+                                'account1.jpg',
+                                'account2.jpg',
+                                'account3.jpg',
+                                'accounting.jpg',
+                                'accounting-income.webp',
+                                'digitalbanking.jpg',
+                                'fintechimage.webp',
+                                'images.jpg',
+                                'news1.jpg',
+                                'prodev.jpg',
+                                'download.jpeg',
+                                'download1.jpeg',
+                                'download (2).jpeg',
+                                'uni.jpg',
+                                'uni3.jpg',
+                            ];
+                            
+                            // Assign different image to each program based on index
+                            // Use program ID or slug to get consistent index
+                            $programId = $relatedProgram['id'] ?? $index;
+                            $imageIndex = $programId % count($availableImages);
+                            $selectedImage = $availableImages[$imageIndex];
                         }
                     ?>
                     <img src="<?php echo e(asset('assets/' . $selectedImage)); ?>" alt="<?php echo e($relatedProgram['title']); ?>">

@@ -588,7 +588,7 @@
                                             @foreach($typePrograms as $program)
                                                 <option value="{{ $program->title }}">{{ $program->title }}</option>
                                             @endforeach
-                                        </optgroup>
+                                    </optgroup>
                                     @endforeach
                                 </select>
                             </div>

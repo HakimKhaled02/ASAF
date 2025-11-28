@@ -441,7 +441,7 @@ class ProgramController extends Controller
         if (!$program) {
             abort(404, 'Program not found');
         }
-
+        
         // Get related programs (same category, exclude current)
         $relatedPrograms = Program::where('category', $program->category)
             ->where('id', '!=', $program->id)
