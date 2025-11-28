@@ -1285,16 +1285,32 @@ html, body {
 }
 
 @media (max-width: 768px) {
+    .about-hero {
+        min-height: 90vh;
+        padding-top: 80px;
+    }
+
     .hero-content {
-        padding: 3rem 1rem 2rem 1rem;
+        padding: 2.5rem 1.5rem 2rem 1.5rem;
+        gap: 2.5rem;
+    }
+
+    .hero-text {
+        padding-right: 0;
+        padding-top: 0;
+        text-align: center;
     }
 
     .hero-title {
-        font-size: 3rem;
+        font-size: 2.75rem;
+        text-align: center;
     }
 
     .hero-description {
-        font-size: 1.1rem;
+        font-size: 1rem;
+        text-align: center;
+        max-width: 100%;
+        margin: 0 auto 1.5rem auto;
     }
 
     .hero-actions {
@@ -1303,86 +1319,114 @@ html, body {
 
     .btn {
         width: 100%;
-        max-width: 200px;
+        max-width: 250px;
         justify-content: center;
+        padding: 0.75rem 1.5rem;
+        font-size: 0.95rem;
+    }
+
+    .hero-visual {
+        order: -1;
     }
 
     .graduates-image {
-        height: 500px;
-        max-width: 500px;
+        height: 400px;
+        max-width: 400px;
         margin: 0 auto;
+        margin-top: 0;
     }
 
     .feature-highlights {
         grid-template-columns: 1fr;
-        gap: 2.5rem;
-        padding: 3rem 1rem;
+        gap: 0;
+        padding: 0;
     }
 
     .feature-item {
-        padding: 2rem 1.5rem;
+        padding: 1.75rem 1.5rem;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 1rem;
     }
 
     .feature-icon {
-        width: 60px;
-        height: 60px;
-        margin-bottom: 1.5rem;
+        width: 55px;
+        height: 55px;
+        margin: 0;
+        margin-bottom: 0.5rem;
+    }
+
+    .feature-icon svg {
+        width: 35px;
+        height: 35px;
+    }
+
+    .feature-content {
+        margin-top: 0;
+        text-align: center;
     }
 
     .feature-title {
-        font-size: 1.2rem;
+        font-size: 1.15rem;
     }
 
     .feature-description {
-        font-size: 0.95rem;
+        font-size: 0.9rem;
+    }
+
+    .summary-gradient-container {
+        flex-direction: column;
     }
 
     .summary-image-section {
-        height: 40vh;
-        min-height: 300px;
+        height: 35vh;
+        min-height: 280px;
     }
 
     .summary-content-section {
-        padding: 1rem 1.5rem 1rem 1rem;
+        padding: 1.5rem 1.25rem;
     }
 
     .summary-title {
-        font-size: 2rem;
-        margin-bottom: 1rem;
+        font-size: 1.875rem;
+        margin-bottom: 0.875rem;
     }
 
     .summary-description {
-        font-size: 0.95rem;
-        margin-bottom: 0.75rem;
+        font-size: 0.9rem;
+        margin-bottom: 0.625rem;
+        text-align: left;
     }
 
     .vision-section {
-        min-height: 450px;
+        min-height: 400px;
     }
 
     .vision-content {
-        padding: 2.5rem 1.5rem;
+        padding: 2rem 1.5rem;
     }
 
     .vision-title {
-        font-size: 2.5rem;
-    }
-
-    .vision-item {
-        font-size: 1rem;
-        padding: 1.25rem;
-    }
-
-    .mission-statements-section {
-        padding: 3rem 0;
-    }
-
-    .mission-statements-header {
+        font-size: 2.25rem;
         margin-bottom: 2rem;
     }
 
+    .vision-item {
+        font-size: 0.95rem;
+        padding: 1rem;
+    }
+
+    .mission-statements-section {
+        padding: 2.5rem 0;
+    }
+
+    .mission-statements-header {
+        margin-bottom: 1.75rem;
+    }
+
     .mission-statements-title {
-        font-size: 2.5rem;
+        font-size: 2.25rem;
     }
 
     .mission-statements-grid {
@@ -1392,38 +1436,38 @@ html, body {
     }
 
     .mission-statement-card {
-        padding: 2rem 1.5rem;
-        min-height: 300px;
+        padding: 1.75rem 1.25rem;
+        min-height: 280px;
     }
 
     .mission-statement-icon {
-        width: 70px;
-        height: 70px;
+        width: 65px;
+        height: 65px;
     }
 
     .mission-statement-icon svg {
-        width: 35px;
-        height: 35px;
+        width: 32px;
+        height: 32px;
     }
 
     .mission-statement-title {
-        font-size: 1rem;
-    }
-
-    .mission-statement-description {
         font-size: 0.95rem;
     }
 
+    .mission-statement-description {
+        font-size: 0.9rem;
+    }
+
     .strategy-pillars-section {
-        padding: 3rem 0;
+        padding: 2.5rem 0;
     }
 
     .strategy-pillars-title {
-        font-size: 2.5rem;
+        font-size: 2.25rem;
     }
 
     .pillar-code-matrix {
-        padding: 1rem;
+        padding: 1.25rem;
     }
 
     .pillars-row,
@@ -1431,11 +1475,11 @@ html, body {
     .codes-row {
         grid-template-columns: repeat(2, 1fr);
         gap: 1rem;
-        margin-bottom: 2rem;
+        margin-bottom: 1.5rem;
     }
 
     .letters-row {
-        margin: 2rem 0;
+        margin: 1.5rem 0;
     }
 
     .letters-row::before {
@@ -1443,21 +1487,21 @@ html, body {
     }
 
     .letter-box {
-        width: 70px;
-        height: 70px;
-        font-size: 2rem;
+        width: 65px;
+        height: 65px;
+        font-size: 1.9rem;
     }
 
     .pillar-box,
     .code-box {
-        padding: 1rem 0.9rem;
+        padding: 0.875rem 0.75rem;
         max-width: 100%;
-        height: 180px;
+        height: 170px;
     }
 
     .pillar-box h3,
     .code-box h3 {
-        font-size: 0.95rem;
+        font-size: 0.9rem;
     }
 
     .pillar-box p,
@@ -1465,8 +1509,26 @@ html, body {
         font-size: 0.75rem;
     }
 
+    .cta-content {
+        padding: 2.5rem 1.5rem;
+    }
+
     .cta-content h2 {
-        font-size: 2.5rem;
+        font-size: 2.25rem;
+    }
+
+    .cta-content p {
+        font-size: 0.95rem;
+    }
+
+    .cta-buttons {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    .btn {
+        width: 100%;
+        max-width: 280px;
     }
 
     .cta-content p {
@@ -1486,72 +1548,145 @@ html, body {
 }
 
 @media (max-width: 480px) {
+    .about-hero {
+        min-height: 100vh;
+        padding-top: 70px;
+    }
+
+    .hero-content {
+        padding: 2rem 1rem 1.5rem 1rem;
+        gap: 2rem;
+    }
+
+    .hero-text {
+        padding-right: 0;
+        padding-top: 0;
+        text-align: center;
+    }
+
     .hero-title {
-        font-size: 2.5rem;
+        font-size: 2rem;
+        text-align: center;
+        margin-bottom: 1rem;
+    }
+
+    .hero-description {
+        font-size: 0.9rem;
+        text-align: center;
+        max-width: 100%;
+        margin: 0 auto 1.25rem auto;
+        line-height: 1.6;
+    }
+
+    .hero-actions {
+        justify-content: center;
+        width: 100%;
+    }
+
+    .btn {
+        width: 100%;
+        max-width: 100%;
+        justify-content: center;
+        padding: 0.7rem 1.25rem;
+        font-size: 0.875rem;
+        min-height: 40px;
+    }
+
+    .hero-visual {
+        order: -1;
+    }
+
+    .graduates-image {
+        height: 300px;
+        max-width: 300px;
+        margin: 0 auto;
+        margin-top: 0;
     }
 
     .feature-highlights {
-        padding: 1.5rem 1rem;
+        grid-template-columns: 1fr;
+        gap: 0;
+        padding: 0;
     }
 
     .feature-item {
-        padding: 1rem;
+        padding: 1.5rem 1rem;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 0.875rem;
+        min-height: auto;
     }
 
     .feature-icon {
-        width: 45px;
-        height: 45px;
+        width: 50px;
+        height: 50px;
+        margin: 0;
+        margin-bottom: 0.5rem;
+    }
+
+    .feature-icon svg {
+        width: 30px;
+        height: 30px;
+    }
+
+    .feature-content {
+        margin-top: 0;
+        text-align: center;
     }
 
     .feature-title {
         font-size: 1rem;
+        margin-bottom: 0.5rem;
     }
 
     .feature-description {
         font-size: 0.85rem;
+        line-height: 1.5;
     }
 
-    .graduates-image {
-        height: 350px;
-        max-width: 350px;
-        margin: 0 auto;
+    .summary-gradient-container {
+        flex-direction: column;
     }
 
     .summary-image-section {
-        height: 35vh;
-        min-height: 250px;
+        height: 30vh;
+        min-height: 220px;
     }
 
     .summary-content-section {
-        padding: 0.75rem 1rem 0.75rem 0.5rem;
+        padding: 1.25rem 1rem;
     }
 
     .summary-title {
-        font-size: 1.75rem;
+        font-size: 1.5rem;
         margin-bottom: 0.75rem;
     }
 
     .summary-description {
-        font-size: 0.9rem;
+        font-size: 0.85rem;
         line-height: 1.6;
         margin-bottom: 0.5rem;
+        text-align: left;
     }
 
     .vision-section {
-        min-height: 350px;
+        min-height: 320px;
     }
 
     .vision-content {
-        padding: 1.75rem 0.75rem;
+        padding: 1.5rem 1rem;
     }
 
     .vision-title {
         font-size: 1.75rem;
+        margin-bottom: 1.5rem;
     }
 
     .vision-item {
-        font-size: 0.9rem;
-        padding: 1rem;
+        font-size: 0.875rem;
+        padding: 0.875rem;
+        line-height: 1.5;
     }
 
     .mission-statements-section {
@@ -1559,38 +1694,42 @@ html, body {
     }
 
     .mission-statements-header {
-        margin-bottom: 2rem;
+        margin-bottom: 1.5rem;
+        padding: 0 1rem;
     }
 
     .mission-statements-title {
-        font-size: 2rem;
+        font-size: 1.75rem;
     }
 
     .mission-statements-grid {
         gap: 0;
+        padding: 0;
     }
 
     .mission-statement-card {
         padding: 1.5rem 1rem;
-        min-height: 280px;
+        min-height: 260px;
     }
 
     .mission-statement-icon {
-        width: 60px;
-        height: 60px;
+        width: 55px;
+        height: 55px;
+        margin-bottom: 1rem;
     }
 
     .mission-statement-icon svg {
-        width: 30px;
-        height: 30px;
+        width: 28px;
+        height: 28px;
     }
 
     .mission-statement-title {
-        font-size: 0.9rem;
+        font-size: 0.875rem;
+        margin-bottom: 0.75rem;
     }
 
     .mission-statement-description {
-        font-size: 0.9rem;
+        font-size: 0.85rem;
         line-height: 1.5;
     }
 
@@ -1598,66 +1737,89 @@ html, body {
         padding: 2rem 0;
     }
 
+    .strategy-pillars-header {
+        margin-bottom: 1.5rem;
+        padding: 0 1rem;
+    }
+
     .strategy-pillars-title {
-        font-size: 2rem;
+        font-size: 1.75rem;
     }
 
     .pillar-code-matrix {
-        padding: 0.5rem;
+        padding: 1rem 0.75rem;
     }
 
     .pillars-row,
     .letters-row,
     .codes-row {
         grid-template-columns: 1fr;
-        gap: 1rem;
-        margin-bottom: 1.5rem;
+        gap: 0.875rem;
+        margin-bottom: 1.25rem;
     }
 
     .letters-row {
-        margin: 1.5rem 0;
+        margin: 1.25rem 0;
     }
 
     .letter-box {
-        width: 60px;
-        height: 60px;
-        font-size: 1.8rem;
+        width: 55px;
+        height: 55px;
+        font-size: 1.6rem;
+        margin: 0 auto;
     }
 
     .pillar-box,
     .code-box {
-        padding: 1rem 0.9rem;
+        padding: 0.875rem 0.75rem;
         max-width: 100%;
-        height: 160px;
+        height: auto;
+        min-height: 150px;
     }
 
     .pillar-box h3,
     .code-box h3 {
-        font-size: 0.9rem;
+        font-size: 0.85rem;
+        min-height: 2rem;
     }
 
     .pillar-box p,
     .code-box p {
         font-size: 0.7rem;
+        line-height: 1.4;
+    }
+
+    .cta-section {
+        padding: 2.5rem 0;
+    }
+
+    .cta-content {
+        padding: 2rem 1rem;
     }
 
     .cta-content h2 {
-        font-size: 2rem;
+        font-size: 1.75rem;
+        margin-bottom: 1rem;
     }
 
     .cta-content p {
-        font-size: 0.9rem;
+        font-size: 0.875rem;
+        margin-bottom: 1.5rem;
     }
 
     .cta-buttons {
         flex-direction: column;
         align-items: center;
-        gap: 0.5rem;
+        gap: 0.75rem;
+        width: 100%;
     }
 
     .btn {
-        padding: 0.7rem 1rem;
+        padding: 0.7rem 1.25rem;
         font-size: 0.85rem;
+        width: 100%;
+        max-width: 100%;
+        min-height: 40px;
     }
 }
 
