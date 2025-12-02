@@ -3603,8 +3603,12 @@ a.program-card {
         outline: none;
     }
     
-    .testimonials-grid .testimonial-card:nth-child(3) .testimonial-photo img {
+    .testimonials-grid .testimonial-card:nth-child(2) .testimonial-photo img {
         object-position: center 60%;
+    }
+    
+    .testimonials-grid .testimonial-card:nth-child(3) .testimonial-photo img {
+        object-position: center 35%;
     }
     
     .testimonial-content {
