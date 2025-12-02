@@ -6,7 +6,9 @@
         navInitial: document.querySelector('.nav-initial'),
         navFull: document.querySelector('.nav-full'),
         navToggle: document.getElementById('navToggle'),
-        navList: document.querySelector('.nav-list'),
+        navList: document.getElementById('navList'),
+        navBackdrop: document.getElementById('navBackdrop'),
+        menuCloseBtn: document.getElementById('menuCloseBtn'),
         scrollIndicator: document.getElementById('scrollIndicator'),
         heroImages: document.querySelectorAll('.hero-image'),
         heroMenuBtn: document.getElementById('heroMenuBtn'),
@@ -37,17 +39,60 @@
 
     // Mobile menu toggle
     if (els.navToggle && els.navList) {
-        els.navToggle.addEventListener('click', () => els.navList.classList.toggle('active'));
+        const toggleMenu = () => {
+            const isActive = els.navList.classList.toggle('active');
+            els.navToggle.classList.toggle('active', isActive);
+            if (els.navBackdrop) {
+                els.navBackdrop.classList.toggle('active', isActive);
+            }
+            // Prevent body scroll when menu is open
+            document.body.style.overflow = isActive ? 'hidden' : '';
+        };
+        
+        els.navToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleMenu();
+        });
+        
+        // Close button
+        if (els.menuCloseBtn) {
+            els.menuCloseBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                toggleMenu();
+            });
+        }
+        
+        // Close menu when clicking on backdrop
+        if (els.navBackdrop) {
+            els.navBackdrop.addEventListener('click', () => {
+                if (els.navList.classList.contains('active')) {
+                    toggleMenu();
+                }
+            });
+        }
+        
+        // Handle dropdown toggles
         els.navList.addEventListener('click', (e) => {
             const link = e.target.closest('a');
+            const closeBtn = e.target.closest('.menu-close-btn');
+            if (closeBtn) return;
+            
             if (link) {
                 const dropdown = link.closest('.has-dropdown');
                 if (dropdown && link.parentElement === dropdown) {
                     e.preventDefault();
                     dropdown.classList.toggle('active');
-                } else {
-                    els.navList.classList.remove('active');
+                } else if (!dropdown) {
+                    // Close menu when clicking a regular link
+                    toggleMenu();
                 }
+            }
+        });
+        
+        // Close menu on escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && els.navList.classList.contains('active')) {
+                toggleMenu();
             }
         });
     }

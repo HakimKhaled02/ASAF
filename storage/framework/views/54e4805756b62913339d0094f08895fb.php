@@ -85,7 +85,7 @@
             </div>
         </div>
         <div class="footer-bottom">
-            <p>&copy; <?php echo e(date('Y')); ?> ASAF - Asia School of Accounting & Finance. All rights reserved.</p>
+            <p>&copy; <?php echo e(date('Y')); ?> ASAF - Asia School of Accounting & Finance.<br>All rights reserved.</p>
         </div>
     </div>
 </footer>

@@ -7,7 +7,10 @@
                 <img src="<?php echo e(asset('assets/OLYMPIA_EDU_2.png')); ?>" alt="ASAF Logo" class="logo-image">
                 <div class="logo-text-container">
                     <span class="logo-text">ASAF</span>
-                    <span class="institution-text">Asia School of Accounting & Finance</span>
+                    <div class="institution-text-wrapper">
+                        <span class="institution-text">Asia School of</span>
+                        <span class="institution-text">Accounting & Finance</span>
+                    </div>
                 </div>
             </a>
         </div>
@@ -49,8 +52,26 @@
                         <span>info@asaf.edu.my</span>
                     </a>
                 </div>
+                <div class="nav-backdrop" id="navBackdrop"></div>
                 <nav class="site-nav">
-                    <ul class="nav-list">
+                    <ul class="nav-list" id="navList">
+                        <li class="menu-header-item">
+                            <div class="menu-header">
+                                <div class="menu-logo">
+                                    <img src="<?php echo e(asset('assets/OLYMPIA_EDU_2.png')); ?>" alt="ASAF Logo" style="width: 32px; height: 32px;">
+                                    <div class="menu-logo-text">
+                                        <span style="font-weight: 700; color: white; font-size: 1.1rem; display: block; line-height: 1.2;">ASAF</span>
+                                        <span style="font-weight: 400; color: rgba(255, 255, 255, 0.9); font-size: 0.7rem; display: block; line-height: 1.2; margin-top: 0.15rem;">Asia School of Accounting & Finance</span>
+                                    </div>
+                                </div>
+                                <button class="menu-close-btn" id="menuCloseBtn" aria-label="Close menu">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                                    </svg>
+                                </button>
+                            </div>
+                        </li>
                         <li>
                             <a href="<?php echo e(route('home')); ?>" class="nav-link <?php echo e(request()->routeIs('home') ? 'active' : ''); ?>">Home</a>
                         </li>
