@@ -339,6 +339,12 @@
                     </svg>
                 </button>
             </div>
+            <!-- Dot Indicators (Mobile Only) -->
+            <div class="programs-carousel-dots" id="programsCarouselDots">
+                <?php $__currentLoopData = $programs; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $index => $program): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+                <button class="dot-indicator" data-index="<?php echo e($index); ?>" aria-label="Go to program <?php echo e($index + 1); ?>" type="button"></button>
+                <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+            </div>
         </div>
     </section>
 

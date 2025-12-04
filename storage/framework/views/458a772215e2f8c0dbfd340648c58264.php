@@ -6,8 +6,8 @@
 <section class="program-hero-carousel">
     <div class="hero-container">
         <!-- Left Content Section -->
-        <div class="hero-left-content">
-            <div class="program-breadcrumb">
+        <div class="hero-left-content" style="width: 100%; max-width: 100%; box-sizing: border-box; padding-left: 0; margin-left: 0;">
+            <div class="program-breadcrumb" style="width: 100%; max-width: 100%; box-sizing: border-box; word-wrap: break-word; overflow-wrap: break-word; word-break: break-word; white-space: normal; padding-left: 0; margin-left: 0;">
                 <a href="<?php echo e(route('home')); ?>">Home</a>
                 <span>/</span>
                 <span>Programs</span>
@@ -15,30 +15,30 @@
                 <span><?php echo e($program['title']); ?></span>
             </div>
             
-            <div class="program-header">
-                <h1 class="program-title"><?php echo e($program['title']); ?></h1>
-                <p class="program-description"><?php echo e($program['description']); ?></p>
+            <div class="program-header" style="width: 100%; max-width: 100%; box-sizing: border-box; padding-left: 0; margin-left: 0;">
+                <h1 class="program-title" id="programTitle" style="width: 100%; max-width: 100%; box-sizing: border-box; word-wrap: break-word; overflow-wrap: break-word; word-break: break-word; white-space: normal; overflow: visible; padding-left: 0; margin-left: 0;"><?php echo e($program['title']); ?></h1>
+                <p class="program-description" id="programDescription" style="width: 100%; max-width: 100%; box-sizing: border-box; word-wrap: break-word; overflow-wrap: break-word; word-break: break-word; white-space: normal; overflow: visible; padding-left: 0; margin-left: 0;"><?php echo e($program['description']); ?></p>
                 
                 <div class="program-meta">
                     <div class="meta-item">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
                         </svg>
-                        <span><?php echo e($program['rating']); ?>/5</span>
+                        <span id="programRating"><?php echo e($program['rating']); ?>/5</span>
                     </div>
                     <div class="meta-item">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
                             <path d="M6 12v5c3 3 9 3 12 0v-5"/>
                         </svg>
-                        <span><?php echo e($program['level']); ?></span>
+                        <span id="programLevel"><?php echo e($program['level']); ?></span>
                     </div>
                     <div class="meta-item">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <circle cx="12" cy="12" r="10"/>
                             <polyline points="12,6 12,12 16,14"/>
                         </svg>
-                        <span><?php echo e($program['duration']); ?></span>
+                        <span id="programDuration"><?php echo e($program['duration']); ?></span>
                     </div>
                 </div>
                 
@@ -100,8 +100,8 @@
                                 <div class="card-badge"><?php echo e($carouselProgram['type']); ?></div>
                             </div>
                         </div>
-                        <div class="card-content">
-                            <h3><?php echo e($carouselProgram['title']); ?></h3>
+                        <div class="card-content" style="width: 100%; max-width: 100%; box-sizing: border-box;">
+                            <h3 style="width: 100%; max-width: 100%; box-sizing: border-box; word-wrap: break-word; overflow-wrap: break-word; word-break: break-word; white-space: normal; overflow: visible;"><?php echo e($carouselProgram['title']); ?></h3>
                             <div class="card-meta">
                                 <span>
                                     <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -138,6 +138,12 @@
                         <polyline points="9,18 15,12 9,6"/>
                     </svg>
                 </button>
+            </div>
+            <!-- Hero Carousel Dot Indicators (Mobile Only) -->
+            <div class="hero-carousel-dots" id="heroCarouselDots">
+                <?php $__currentLoopData = $carouselPrograms; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $index => $carouselProgram): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+                <button class="dot-indicator" data-index="<?php echo e($index); ?>" aria-label="Go to program <?php echo e($index + 1); ?>" type="button"></button>
+                <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
             </div>
         </div>
     </div>
@@ -408,7 +414,7 @@
 <section class="related-programs">
     <div class="container">
         <h2>Related Programs</h2>
-        <div class="related-programs-grid">
+        <div class="related-programs-grid" id="relatedProgramsGrid">
             <?php $__currentLoopData = $relatedPrograms; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $index => $relatedProgram): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
             <div class="related-program-card">
                 <div class="related-program-image">
@@ -482,6 +488,12 @@
             </div>
             <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
         </div>
+        <!-- Dot Indicators -->
+        <div class="related-programs-dots" id="relatedProgramsDots">
+            <?php $__currentLoopData = $relatedPrograms; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $index => $relatedProgram): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+            <button class="dot-indicator" data-index="<?php echo e($index); ?>" aria-label="Go to program <?php echo e($index + 1); ?>" type="button"></button>
+            <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+        </div>
     </div>
 </section>
 <?php endif; ?>
@@ -521,11 +533,71 @@ body {
 .price-card::before {
     background-image: var(--bg-image);
 }
+
+/* Force text wrapping on mobile */
+@media (max-width: 480px) {
+    .program-hero-carousel,
+    .hero-container,
+    .hero-left-content,
+    .program-header {
+        width: 100% !important;
+        max-width: 100vw !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+        overflow: visible !important;
+        padding-left: 0.5rem !important;
+        padding-right: 1rem !important;
+    }
+    
+    .program-breadcrumb,
+    .program-title,
+    .program-description {
+        word-wrap: break-word !important;
+        overflow-wrap: break-word !important;
+        word-break: break-word !important;
+        white-space: normal !important;
+        overflow: visible !important;
+        text-overflow: clip !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+        display: block !important;
+    }
+    
+    .program-breadcrumb *,
+    .program-title *,
+    .program-description * {
+        word-wrap: break-word !important;
+        overflow-wrap: break-word !important;
+        word-break: break-word !important;
+        white-space: normal !important;
+        max-width: 100% !important;
+    }
+    
+    /* Fix carousel card titles */
+    .carousel-card .card-content h3 {
+        word-wrap: break-word !important;
+        overflow-wrap: break-word !important;
+        word-break: break-word !important;
+        white-space: normal !important;
+        overflow: visible !important;
+        text-overflow: clip !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+    }
+}
 </style>
 <?php $__env->stopPush(); ?>
 
 <?php $__env->startPush('scripts'); ?>
 <script>
+// Store all carousel program data
+const carouselProgramsData = <?php echo json_encode($carouselPrograms, 15, 512) ?>;
+const currentProgramData = <?php echo json_encode($program, 15, 512) ?>;
+
 // Carousel functionality
 let currentCarouselIndex = 0;
 const carouselCards = document.querySelectorAll('.carousel-card');
@@ -572,20 +644,57 @@ if (carouselContainer) {
     carouselContainer.addEventListener('scroll', updateCarouselButtons);
 }
 
+function updateProgramContent(programData) {
+    if (!programData) return;
+    
+    // Update title
+    const titleEl = document.getElementById('programTitle');
+    if (titleEl) titleEl.textContent = programData.title || '';
+    
+    // Update description
+    const descEl = document.getElementById('programDescription');
+    if (descEl) descEl.textContent = programData.description || '';
+    
+    // Update rating
+    const ratingEl = document.getElementById('programRating');
+    if (ratingEl) ratingEl.textContent = (programData.rating || '0') + '/5';
+    
+    // Update level
+    const levelEl = document.getElementById('programLevel');
+    if (levelEl) levelEl.textContent = programData.level || '';
+    
+    // Update duration
+    const durationEl = document.getElementById('programDuration');
+    if (durationEl) durationEl.textContent = programData.duration || '';
+    
+    // Update breadcrumb
+    const breadcrumbEl = document.querySelector('.program-breadcrumb span:last-child');
+    if (breadcrumbEl) breadcrumbEl.textContent = programData.title || '';
+}
+
 function switchToProgram(slug) {
     if (!slug) return;
     
-    // Sanitize slug to prevent XSS
-    const sanitizedSlug = slug.replace(/[^a-z0-9-]/gi, '');
-    if (!sanitizedSlug) return;
+    // Find program data in carousel programs
+    const programData = carouselProgramsData.find(p => p.slug === slug);
     
-    const heroSection = document.querySelector('.program-hero-carousel');
-    if (heroSection) {
-        heroSection.classList.add('loading');
+    if (programData) {
+        // Update content dynamically
+        updateProgramContent(programData);
+        
+        // Update URL without reload (optional - you can keep navigation if preferred)
+        // window.history.pushState({}, '', `/programs/${slug}`);
+        
+        // Or navigate to new page (current behavior)
+        const sanitizedSlug = slug.replace(/[^a-z0-9-]/gi, '');
+        if (sanitizedSlug) {
+            const heroSection = document.querySelector('.program-hero-carousel');
+            if (heroSection) {
+                heroSection.classList.add('loading');
+            }
+            window.location.href = `/programs/${sanitizedSlug}`;
+        }
     }
-    
-    // Construct URL safely
-    window.location.href = `/programs/${sanitizedSlug}`;
 }
 
 document.addEventListener('DOMContentLoaded', function() {
@@ -600,6 +709,63 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     if (nextBtn) {
         nextBtn.addEventListener('click', () => moveCarousel(1));
+    }
+    
+    // Hero Carousel Dot Indicators (Mobile) - Same functionality as Related Programs
+    const heroCarouselDots = document.getElementById('heroCarouselDots');
+    const heroDots = heroCarouselDots ? heroCarouselDots.querySelectorAll('.dot-indicator') : [];
+    
+    if (carouselContainer && heroDots.length > 0 && carouselCards.length > 0) {
+        // Function to update active dot based on scroll position (same as related programs)
+        function updateHeroCarouselDots() {
+            if (!carouselContainer || heroDots.length === 0 || carouselCards.length === 0) return;
+            
+            const scrollLeft = carouselContainer.scrollLeft;
+            const cardWidth = carouselCards[0].offsetWidth;
+            const gap = 12; // 0.75rem = 12px
+            const scrollPosition = scrollLeft + (cardWidth / 2);
+            const currentIndex = Math.round(scrollPosition / (cardWidth + gap));
+            const activeIndex = Math.min(currentIndex, carouselCards.length - 1);
+            
+            heroDots.forEach((dot, index) => {
+                if (index === activeIndex) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+        }
+        
+        // Update dots on scroll with debounce
+        let scrollTimeout;
+        carouselContainer.addEventListener('scroll', function() {
+            clearTimeout(scrollTimeout);
+            scrollTimeout = setTimeout(updateHeroCarouselDots, 100);
+        });
+        
+        // Update dots on window resize
+        let resizeTimeout;
+        window.addEventListener('resize', function() {
+            clearTimeout(resizeTimeout);
+            resizeTimeout = setTimeout(updateHeroCarouselDots, 100);
+        });
+        
+        // Click on dot to scroll to corresponding card (same as related programs)
+        heroDots.forEach((dot, index) => {
+            dot.addEventListener('click', function() {
+                const card = carouselCards[index];
+                if (card && carouselContainer) {
+                    const cardLeft = card.offsetLeft;
+                    carouselContainer.scrollTo({
+                        left: cardLeft - (carouselContainer.offsetWidth - card.offsetWidth) / 2,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Set initial active dot
+        updateHeroCarouselDots();
     }
     
     // Carousel card clicks
@@ -732,6 +898,68 @@ function closeEnrollmentForm() {
         document.body.style.overflow = 'auto';
     }
 }
+
+// Related Programs Dot Indicators
+document.addEventListener('DOMContentLoaded', function() {
+    const relatedProgramsGrid = document.getElementById('relatedProgramsGrid');
+    const relatedProgramsDots = document.getElementById('relatedProgramsDots');
+    
+    if (!relatedProgramsGrid || !relatedProgramsDots) return;
+    
+    const cards = relatedProgramsGrid.querySelectorAll('.related-program-card');
+    const dots = relatedProgramsDots.querySelectorAll('.dot-indicator');
+    
+    if (cards.length === 0 || dots.length === 0) return;
+    
+    // Function to update active dot based on scroll position
+    function updateActiveDot() {
+        const scrollLeft = relatedProgramsGrid.scrollLeft;
+        const cardWidth = cards[0].offsetWidth;
+        const gap = 16; // 1rem = 16px
+        const scrollPosition = scrollLeft + (cardWidth / 2);
+        const currentIndex = Math.round(scrollPosition / (cardWidth + gap));
+        const activeIndex = Math.min(currentIndex, cards.length - 1);
+        
+        dots.forEach((dot, index) => {
+            if (index === activeIndex) {
+                dot.classList.add('active');
+            } else {
+                dot.classList.remove('active');
+            }
+        });
+    }
+    
+    // Update dots on scroll
+    let scrollTimeout;
+    relatedProgramsGrid.addEventListener('scroll', function() {
+        clearTimeout(scrollTimeout);
+        scrollTimeout = setTimeout(updateActiveDot, 100);
+    });
+    
+    // Update dots on window resize
+    let resizeTimeout;
+    window.addEventListener('resize', function() {
+        clearTimeout(resizeTimeout);
+        resizeTimeout = setTimeout(updateActiveDot, 100);
+    });
+    
+    // Click on dot to scroll to corresponding card
+    dots.forEach((dot, index) => {
+        dot.addEventListener('click', function() {
+            const card = cards[index];
+            if (card) {
+                const cardLeft = card.offsetLeft;
+                relatedProgramsGrid.scrollTo({
+                    left: cardLeft - (relatedProgramsGrid.offsetWidth - card.offsetWidth) / 2,
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+    
+    // Set initial active dot
+    updateActiveDot();
+});
 </script>
 <?php $__env->stopPush(); ?>
 

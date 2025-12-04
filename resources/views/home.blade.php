@@ -341,6 +341,12 @@
                     </svg>
                 </button>
             </div>
+            <!-- Dot Indicators (Mobile Only) -->
+            <div class="programs-carousel-dots" id="programsCarouselDots">
+                @foreach($programs as $index => $program)
+                <button class="dot-indicator" data-index="{{ $index }}" aria-label="Go to program {{ $index + 1 }}" type="button"></button>
+                @endforeach
+            </div>
         </div>
     </section>
 

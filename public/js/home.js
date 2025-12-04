@@ -258,6 +258,66 @@
             carousel.scrollBy({ left: scrollAmount, behavior: 'smooth' });
         });
     }
+    
+    // Programs Carousel Dot Indicators (Mobile Only)
+    const programsCarousel = document.getElementById('programsCarousel');
+    const programsCarouselDots = document.getElementById('programsCarouselDots');
+    
+    if (programsCarousel && programsCarouselDots) {
+        const programCards = programsCarousel.querySelectorAll('.program-card');
+        const dots = programsCarouselDots.querySelectorAll('.dot-indicator');
+        
+        if (programCards.length > 0 && dots.length > 0) {
+            // Function to update active dot based on scroll position
+            function updateActiveDot() {
+                const scrollLeft = programsCarousel.scrollLeft;
+                const cardWidth = programCards[0].offsetWidth;
+                const gap = 16; // 1rem = 16px
+                const scrollPosition = scrollLeft + (cardWidth / 2);
+                const currentIndex = Math.round(scrollPosition / (cardWidth + gap));
+                const activeIndex = Math.min(currentIndex, programCards.length - 1);
+                
+                dots.forEach((dot, index) => {
+                    if (index === activeIndex) {
+                        dot.classList.add('active');
+                    } else {
+                        dot.classList.remove('active');
+                    }
+                });
+            }
+            
+            // Update dots on scroll
+            let scrollTimeout;
+            programsCarousel.addEventListener('scroll', function() {
+                clearTimeout(scrollTimeout);
+                scrollTimeout = setTimeout(updateActiveDot, 100);
+            });
+            
+            // Update dots on window resize
+            let resizeTimeout;
+            window.addEventListener('resize', function() {
+                clearTimeout(resizeTimeout);
+                resizeTimeout = setTimeout(updateActiveDot, 100);
+            });
+            
+            // Click on dot to scroll to corresponding card
+            dots.forEach((dot, index) => {
+                dot.addEventListener('click', function() {
+                    const card = programCards[index];
+                    if (card) {
+                        const cardLeft = card.offsetLeft;
+                        programsCarousel.scrollTo({
+                            left: cardLeft - (programsCarousel.offsetWidth - card.offsetWidth) / 2,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Set initial active dot
+            updateActiveDot();
+        }
+    }
 
     // Filter functionality
     const programCards = document.querySelectorAll('.program-card');
