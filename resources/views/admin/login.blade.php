@@ -227,7 +227,7 @@
                     type="email" 
                     id="email" 
                     name="email" 
-                    placeholder="admin@asaf.edu.my" 
+                    placeholder="Enter your email address" 
                     required 
                     autofocus
                     value="{{ old('email') }}"

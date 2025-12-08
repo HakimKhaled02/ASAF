@@ -105,6 +105,26 @@
             border-radius: 12px;
             overflow: hidden;
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            position: relative;
+        }
+
+        .admin-programs-table::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: 30px;
+            background: linear-gradient(to left, rgba(255, 255, 255, 1), rgba(255, 255, 255, 0));
+            pointer-events: none;
+            z-index: 1;
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .admin-programs-table::after {
+                display: block;
+            }
         }
 
         .admin-table {
@@ -234,8 +254,8 @@
 
         .admin-stats {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1.5rem;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
             margin-bottom: 2rem;
         }
 
@@ -293,8 +313,78 @@
                 gap: 1rem;
             }
 
+            .admin-stats {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 0.5rem;
+            }
+
+            .admin-stat-card {
+                padding: 1rem 0.75rem;
+            }
+
+            .admin-stat-value {
+                font-size: 1.5rem;
+            }
+
+            .admin-stat-label {
+                font-size: 0.75rem;
+            }
+
+            .admin-programs-table {
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: thin;
+                scrollbar-color: #cbd5e1 #f1f5f9;
+                position: relative;
+            }
+
+            .admin-programs-table::-webkit-scrollbar {
+                height: 8px;
+            }
+
+            .admin-programs-table::-webkit-scrollbar-track {
+                background: #f1f5f9;
+                border-radius: 4px;
+            }
+
+            .admin-programs-table::-webkit-scrollbar-thumb {
+                background: #cbd5e1;
+                border-radius: 4px;
+            }
+
+            .admin-programs-table::-webkit-scrollbar-thumb:hover {
+                background: #94a3b8;
+            }
+
             .admin-table {
                 font-size: 0.85rem;
+                min-width: 800px;
+            }
+
+            .admin-programs-table::before {
+                content: '← Swipe to see more →';
+                position: absolute;
+                top: -30px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: #3b82f6;
+                color: white;
+                padding: 0.25rem 0.75rem;
+                border-radius: 4px;
+                font-size: 0.75rem;
+                font-weight: 600;
+                white-space: nowrap;
+                z-index: 2;
+                animation: pulse 2s infinite;
+            }
+
+            @keyframes pulse {
+                0%, 100% {
+                    opacity: 1;
+                }
+                50% {
+                    opacity: 0.7;
+                }
             }
 
             .admin-table th,

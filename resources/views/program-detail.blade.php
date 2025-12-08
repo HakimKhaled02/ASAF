@@ -113,10 +113,6 @@
                                     {{ $carouselProgram['duration'] }}
                                 </span>
                                 <span>
-                                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                        <line x1="12" y1="1" x2="12" y2="23"/>
-                                        <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
-                                    </svg>
                                     RM {{ number_format($carouselProgram['price']) }}
                                 </span>
                             </div>
@@ -466,10 +462,6 @@
                             {{ $relatedProgram['duration'] }}
                         </span>
                         <span class="meta-item">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
-                                <line x1="12" y1="1" x2="12" y2="23"/>
-                                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
-                            </svg>
                             RM {{ number_format($relatedProgram['price']) }}
                         </span>
                     </div>

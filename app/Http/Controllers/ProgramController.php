@@ -448,8 +448,10 @@ class ProgramController extends Controller
             ->take(3)
             ->get();
 
-        // Get carousel programs (all programs, exclude current)
+        // Get carousel programs (all programs from database, exclude current)
+        // This matches the homepage behavior - shows all programs including admin-created ones
         $carouselPrograms = Program::where('id', '!=', $program->id)
+            ->orderBy('created_at', 'desc')
             ->get();
 
         // Convert to array format for view compatibility

@@ -36,11 +36,22 @@ class AdminProgramController extends Controller
             'start_date' => 'required|date',
             'end_date' => 'required|date|after:start_date',
             'content' => 'required|string',
+            'learning_outcomes' => 'required|string',
         ]);
+
+        // Process learning outcomes - split by newlines and filter empty lines
+        $learningOutcomesText = $request->input('learning_outcomes');
+        $learningOutcomesArray = array_filter(
+            array_map('trim', explode("\n", $learningOutcomesText)),
+            function($line) {
+                return !empty($line);
+            }
+        );
+        $learningOutcomesArray = array_values($learningOutcomesArray); // Re-index array
 
         $validated['rating'] = 4.5; // Default rating
         $validated['instructor_photo'] = 'assets/prof4.jpeg'; // Default photo
-        $validated['learning_outcomes'] = []; // Can be added later
+        $validated['learning_outcomes'] = $learningOutcomesArray;
         $validated['is_hardcoded'] = false; // User-added programs are not hardcoded
 
         Program::create($validated);

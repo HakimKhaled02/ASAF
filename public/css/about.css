@@ -1769,10 +1769,10 @@ html, body {
 
 @media (max-width: 480px) {
     .about-hero {
-        min-height: 400px !important;
+        min-height: auto !important;
         height: auto;
         padding-top: 65px !important;
-        padding-bottom: 0;
+        padding-bottom: 0 !important;
         gap: 0;
     }
 
@@ -1781,7 +1781,7 @@ html, body {
         gap: 1rem;
         align-items: flex-start;
         padding: 1.25rem 0.85rem 0 0.85rem !important;
-        min-height: 350px !important;
+        min-height: auto !important;
         margin-bottom: 0;
         padding-bottom: 0 !important;
         height: auto;
@@ -1824,13 +1824,13 @@ html, body {
         align-items: flex-start;
         width: 100%;
         margin-top: 0.4rem;
-        margin-bottom: 0;
+        margin-bottom: 1.5rem;
         padding-bottom: 0;
         padding-top: 0;
     }
     
     .feature-highlights {
-        margin-top: 0.5rem !important;
+        margin-top: -0.5rem !important;
         padding-top: 0;
         padding-bottom: 0;
         margin-bottom: 0;
@@ -1839,7 +1839,7 @@ html, body {
     }
     
     .about-hero > .feature-highlights {
-        margin-top: 0.5rem !important;
+        margin-top: -0.5rem !important;
         padding-bottom: 0;
         margin-bottom: 0;
         z-index: 10;
@@ -1878,9 +1878,9 @@ html, body {
     .hero-visual {
         position: absolute !important;
         right: 0.85rem;
-        top: 3rem !important;
+        top: 1.5rem !important;
         order: 0;
-        margin-bottom: 0;
+        margin-bottom: 0 !important;
         padding-bottom: 0;
         margin-top: 0 !important;
         align-self: flex-start;
@@ -1895,13 +1895,14 @@ html, body {
         position: relative;
         width: 100%;
         max-width: 100%;
-        height: 280px;
+        height: 380px;
         margin: 0;
         margin-top: 0;
         margin-bottom: 0;
+        padding-bottom: 0;
         display: flex;
         align-items: flex-start;
-        justify-content: center;
+        justify-content: flex-end;
         background: transparent;
         border: none;
         box-shadow: none;
@@ -1991,30 +1992,31 @@ html, body {
 
     .vision-section {
         min-height: 300px;
-        padding: 0.5rem 0;
+        padding: 0.25rem 0;
     }
 
     .vision-content {
-        padding: 0.75rem 1rem 1rem 1rem;
+        padding: 0.5rem 1rem 1rem 1rem;
         max-width: 100%;
     }
 
     .vision-title {
         font-size: 1.75rem;
-        margin-bottom: 0.75rem;
+        margin-bottom: 1.25rem;
         letter-spacing: -0.01em;
+        margin-top: 0;
     }
 
     .vision-title::after {
         margin-bottom: 0;
-        margin-top: 0.5rem;
+        margin-top: 0.6rem;
         width: 80px;
         height: 3px;
         display: block;
     }
 
     .vision-list {
-        margin-top: 0.75rem;
+        margin-top: 1rem;
         gap: 1rem;
         margin-bottom: 0;
     }
@@ -2036,7 +2038,7 @@ html, body {
     }
 
     .mission-statements-section {
-        padding: 1.25rem 0;
+        padding: 2.5rem 0;
     }
     
     .mission-statements-section .container {
@@ -2046,7 +2048,7 @@ html, body {
     }
 
     .mission-statements-header {
-        margin-bottom: 1.25rem;
+        margin-bottom: 2rem;
         padding: 0 0.65rem;
     }
 
@@ -2066,39 +2068,40 @@ html, body {
     }
 
     .mission-statement-card {
-        padding: 0.45rem 0.3rem;
-        min-height: 180px;
-        max-height: 180px;
+        padding: 0.75rem 0.5rem;
+        min-height: 280px;
+        max-height: none;
         display: flex;
         flex-direction: column;
         justify-content: flex-start;
         overflow: visible;
         box-sizing: border-box;
+        gap: 0.5rem;
     }
 
     .mission-statement-icon {
-        width: 28px;
-        height: 28px;
-        margin-bottom: 0.1rem;
+        width: 32px;
+        height: 32px;
+        margin-bottom: 0.4rem;
         flex-shrink: 0;
     }
 
     .mission-statement-icon svg {
-        width: 16px;
-        height: 16px;
+        width: 18px;
+        height: 18px;
     }
 
     .mission-statement-title {
-        font-size: 0.58rem;
-        margin-bottom: 0.15rem;
+        font-size: 0.65rem;
+        margin-bottom: 0.4rem;
         margin-top: 0;
-        line-height: 1.1;
+        line-height: 1.2;
         flex-shrink: 0;
     }
 
     .mission-statement-description {
-        font-size: 0.55rem;
-        line-height: 1.2;
+        font-size: 0.6rem;
+        line-height: 1.4;
         flex: 1;
         overflow: visible;
         word-wrap: break-word;

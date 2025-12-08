@@ -38,7 +38,7 @@
                     <h1 class="hero-title-line1">LEARN THE</h1>
                     <h1 class="hero-title-line2">FUTURE WAY</h1>
                 </div>
-                <p class="hero-description">Welcome to ASAF, where we're shaping the future of business education today. Our mission is to empower individuals to reach their full potential and achieve their educational goals in accounting and finance.</p>
+                <p class="hero-description">Welcome to ASAF, where we empower individuals to achieve their educational goals in accounting and finance.</p>
                 <div class="hero-actions">
                     <a href="#application-form" class="btn btn-hero-primary">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
